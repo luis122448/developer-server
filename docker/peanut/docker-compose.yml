@@ -4,6 +4,8 @@ services:
     container_name: peanut
     environment:
       WEB_PORT: 8080
+      # Built-in login disabled: LAN is trusted; external access is gated by oauth2-proxy at ups.bbg.pe.
+      AUTH_DISABLED: "true"
     volumes:
       - ./config:/config
     ports:
