@@ -4,10 +4,8 @@ services:
     container_name: peanut
     environment:
       WEB_PORT: 8080
-      NUT_HOST: ${NUT_HOST}
-      NUT_PORT: ${NUT_PORT:-3493}
-      USERNAME: ${NUT_USER}
-      PASSWORD: ${NUT_PASSWORD}
+    volumes:
+      - ./config:/config
     ports:
       - "8006:8080"
     restart: unless-stopped

@@ -34,3 +34,4 @@
 *.vrb
 *.ver
 *.clog
+docker/peanut/config/settings.yml

@@ -1,51 +1,36 @@
-# PeaNUT — Web dashboard for the APC UPS
+# PeaNUT — Web dashboard for the household UPSs
 
-Lightweight web UI that renders the health and telemetry of a NUT-managed UPS (Battery, Input,
+Lightweight web UI that renders the health and telemetry of NUT-managed UPSs (Battery, Input,
 Output, Device, Driver, UPS status) grouped and styled in the browser. Read-only viewer on top
-of an existing NUT server; installs nothing on the UPS side.
+of existing NUT servers; installs nothing on the UPS side.
 
 - Image: `brandawg93/peanut:latest` from Docker Hub (multi-arch: `amd64` + `arm64`).
-- Backend: consumes a NUT server (`upsd`) over TCP.
+- Configuration: `config/settings.yml` mounted at `/config` inside the container.
+- Local URL: `http://<this-host>:8006`. Public URL (through the cluster ingress): `https://ups.bbg.pe`.
 
-## Where it points
+## Servers it monitors
 
-Backend NUT server lives in the `kubernetes-server` repo (Raspberry Pi
-`raspberry-011` = `192.168.100.111`, driver `apcsmart` on the APC SRV1KRI-E). See
-`/srv/kubernetes-server/cluster/power/nut/nut-readme.md`. This container is only the frontend.
+Two NUT servers on this LAN:
 
-## Prerequisite on the NUT server (one-time)
+| Server | Host | UPS | Where it is configured |
+|--------|------|-----|------------------------|
+| APC SRV1KRI-E (On-Line) | `192.168.100.111` (raspberry-011) | `apc` | `/srv/kubernetes-server/cluster/power/nut/` |
+| Forza FX1500 (line-interactive) | `192.168.100.162` (dev-002) | `forza` | `/srv/kubernetes-server/cluster/power/dev/` |
 
-Create a read-only user for PeaNUT in `/etc/nut/upsd.users` on the Pi. Do NOT reuse the
-`upsmon` password (that account can trigger cluster FSD; a dashboard has no business holding
-it). Password MUST be alphanumeric (NUT treats `#` as a comment).
+Both servers expose a dedicated read-only user `[peanut]` (never the `upsmon` credentials).
+Passwords MUST be alphanumeric — NUT treats `#` as a comment.
 
-```bash
-sudo nano /etc/nut/upsd.users
-```
-Append:
-```ini
-[peanut]
-    password = YOUR-READONLY-PASSWORD
-    actions = SET
-    instcmds = NONE
-```
-Reload upsd:
-```bash
-sudo systemctl reload nut-server
-```
-Also make sure `upsd` listens on the LAN IP (not just localhost) so this container can reach
-it — the Pi's `/etc/nut/upsd.conf` should contain `LISTEN 192.168.100.111 3493`.
-
-## Install (on this Docker host)
+## Install
 
 ```bash
 cd /srv/developer-server/docker/peanut
-cp .env.example .env
-nano .env                        # set NUT_HOST, NUT_USER, NUT_PASSWORD
+cp config/settings.yml.example config/settings.yml
+nano config/settings.yml           # fill in the two PASSWORD entries
 docker compose up -d
 ```
 
-Open `http://<this-host-ip>:8080` on the LAN.
+Open `http://<this-host>:8006` on the LAN, or `https://ups.bbg.pe` from anywhere
+(behind oauth2-proxy).
 
 ## Manage
 
@@ -58,8 +43,8 @@ docker compose down                                # stop and remove
 
 ## Notes
 
-- Bridge networking (not `--network host`): the container reaches the NUT server over the LAN
-  by IP, which is the standard multi-host pattern in this repo.
-- `.env` is git-ignored (see repo root `.gitignore`); `.env.example` is the committed template.
-- If the port `8080` collides with another container on this host, change the left side of the
-  `ports:` mapping in `docker-compose.yml` (e.g. `"8090:8080"`).
+- `config/settings.yml` is git-ignored; only `config/settings.yml.example` is committed.
+- Bridge networking with port `8006` published. Change the left side of the `ports:` mapping
+  in `docker-compose.yml` if the port collides with another container on this host.
+- If a UPS is unreachable, the card in the PeaNUT UI will show as offline. The Forza lives on
+  a workstation (`dev-002`); expect the card to be offline when the workstation is off.
