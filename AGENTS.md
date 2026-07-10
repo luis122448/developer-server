@@ -2,6 +2,9 @@
 
 Context for AI agents working in this repository. Read it before proposing or applying changes.
 
+> **MANDATORY**: Follow [`CONTRIBUTING.md`](CONTRIBUTING.md) for all repository conventions —
+> service layout, English-only docs, minimalist comments, and the Homepage integration rule.
+
 ## What this project is
 
 Repository of the **internal tools and services** deployed on the development server,

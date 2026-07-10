@@ -107,6 +107,15 @@ under the correct node block. Reuse the icon naming convention already present
 (`<service>.png` in `homepage/config/images/`, or a `mdi-*` icon when no logo
 is available).
 
+## Code and config comments — minimalist
+
+- Prefer self-explanatory names and structure over comments.
+- Only comment the **non-obvious**: a subtle invariant, a hidden constraint, a workaround
+  for a specific bug, an intent a reader could not infer from the code.
+- Do NOT restate what the code does. Do NOT narrate PR/task context.
+- Skip file-level preambles unless the file needs a one-liner explaining its role.
+- Same rule applies to compose files, `.env.example`, playbooks and scripts.
+
 ## Backups
 
 Stateful services must declare clearly which volume holds the irreplaceable
