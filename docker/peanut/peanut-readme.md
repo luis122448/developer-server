@@ -4,7 +4,7 @@ Lightweight web UI that renders the health and telemetry of a NUT-managed UPS (B
 Output, Device, Driver, UPS status) grouped and styled in the browser. Read-only viewer on top
 of an existing NUT server; installs nothing on the UPS side.
 
-- Image: `ghcr.io/brandawg93/peanut:latest` (multi-arch, `aarch64` OK).
+- Image: `brandawg93/peanut:latest` from Docker Hub (multi-arch: `amd64` + `arm64`).
 - Backend: consumes a NUT server (`upsd`) over TCP.
 
 ## Where it points
