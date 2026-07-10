@@ -63,6 +63,11 @@
         href: http://192.168.100.142:9000
         description: "9000 - Metrics dashboard"
         siteMonitor: http://192.168.100.142:9000
+    - PeaNUT:
+        icon: mdi-battery-charging-70
+        href: http://192.168.100.142:8006
+        description: "8006 - APC UPS dashboard"
+        siteMonitor: http://192.168.100.142:8006
 
 - dev-001 (192.168.100.161):
     - Code Server:
