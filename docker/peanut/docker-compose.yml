@@ -9,5 +9,5 @@ services:
       USERNAME: ${NUT_USER}
       PASSWORD: ${NUT_PASSWORD}
     ports:
-      - "8080:8080"
+      - "8006:8080"
     restart: unless-stopped
