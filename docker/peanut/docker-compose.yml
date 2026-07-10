@@ -1,0 +1,13 @@
+services:
+  peanut:
+    image: ghcr.io/brandawg93/peanut:latest
+    container_name: peanut
+    environment:
+      WEB_PORT: 8080
+      NUT_HOST: ${NUT_HOST}
+      NUT_PORT: ${NUT_PORT:-3493}
+      USERNAME: ${NUT_USER}
+      PASSWORD: ${NUT_PASSWORD}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
