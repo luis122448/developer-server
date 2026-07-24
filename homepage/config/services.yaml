@@ -1,73 +1,73 @@
 ---
-- orange-001 (192.168.100.141):
+- orange-001 (10.10.0.11):
     - Portainer:
         icon: portainer.png
-        href: http://192.168.100.141:9000
+        href: http://10.10.0.11:9000
         description: "9000 - Central container management"
-        siteMonitor: http://192.168.100.141:9000
+        siteMonitor: http://10.10.0.11:9000
     - AdGuard Home:
         icon: adguard-home.png
-        href: http://192.168.100.141:3000
+        href: http://10.10.0.11:3000
         description: "3000 - Network DNS & ad blocking"
-        siteMonitor: http://192.168.100.141:3000
+        siteMonitor: http://10.10.0.11:3000
     - Uptime Kuma:
         icon: uptime-kuma.png
-        href: http://192.168.100.141:3001
+        href: http://10.10.0.11:3001
         description: "3001 - Service status & alerts"
-        siteMonitor: http://192.168.100.141:3001
+        siteMonitor: http://10.10.0.11:3001
     - Speedtest Tracker:
         icon: speedtest-tracker.png
-        href: http://192.168.100.141:8002
+        href: http://10.10.0.11:8002
         description: "8002 - Internet speed history"
-        siteMonitor: http://192.168.100.141:8002
+        siteMonitor: http://10.10.0.11:8002
     - KMS Server:
         icon: mdi-key-variant
         description: "1688 - Windows/Office activation"
     - Open WebUI:
         icon: ollama.png
-        href: http://192.168.100.141:8001
+        href: http://10.10.0.11:8001
         description: "8001 - Uncensored Local"
-        siteMonitor: http://192.168.100.141:8001
+        siteMonitor: http://10.10.0.11:8001
 
-- orange-002 (192.168.100.142):
+- orange-002 (10.10.0.12):
     - Brave:
         icon: brave.png
-        href: http://192.168.100.142:8005
+        href: http://10.10.0.12:8005
         description: "8005 - Sandboxed browser"
-        siteMonitor: http://192.168.100.142:8005
+        siteMonitor: http://10.10.0.12:8005
     - Backup Kuma:
         icon: uptime-kuma.png
-        href: http://192.168.100.142:3001
+        href: http://10.10.0.12:3001
         description: "3001 - Backup uptime monitor"
-        siteMonitor: http://192.168.100.142:3001
+        siteMonitor: http://10.10.0.12:3001
     - Open WebUI:
         icon: deepseek.png
-        href: http://192.168.100.142:8001
+        href: http://10.10.0.12:8001
         description: "8001 - LLM chat (DeepSeek API)"
-        siteMonitor: http://192.168.100.142:8001
+        siteMonitor: http://10.10.0.12:8001
     - Feishin:
         icon: spotify.png
-        href: http://192.168.100.142:8002
+        href: http://10.10.0.12:8002
         description: "8002 - Music client for Navidrome"
-        siteMonitor: http://192.168.100.142:8002
+        siteMonitor: http://10.10.0.12:8002
     - Vaultwarden:
         icon: vaultwarden.png
-        href: http://192.168.100.142:8003
+        href: http://10.10.0.12:8003
         description: "8003 - Password manager"
-        siteMonitor: http://192.168.100.142:8003
+        siteMonitor: http://10.10.0.12:8003
     - Anki Sync Server:
         icon: anki.png
         description: "8004 - Sync backend (no web UI)"
     - Beszel Hub:
         icon: beszel.png
-        href: http://192.168.100.142:9000
+        href: http://10.10.0.12:9000
         description: "9000 - Metrics dashboard"
-        siteMonitor: http://192.168.100.142:9000
+        siteMonitor: http://10.10.0.12:9000
     - PeaNUT:
         icon: mdi-battery-charging-70
-        href: http://192.168.100.142:8006
+        href: http://10.10.0.12:8006
         description: "8006 - APC UPS dashboard"
-        siteMonitor: http://192.168.100.142:8006
+        siteMonitor: http://10.10.0.12:8006
 
 - dev-001 (192.168.100.161):
     - Code Server:

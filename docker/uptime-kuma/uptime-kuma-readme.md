@@ -26,8 +26,8 @@ The service will be available at port `3001`.
 
 ## Active-active deployment
 
-In this homelab Uptime Kuma is deployed on `orange-001` (`192.168.100.141`)
-AND `orange-002` (`192.168.100.142`) as independent instances. Each instance
+In this homelab Uptime Kuma is deployed on `orange-001` (`10.10.0.11`)
+AND `orange-002` (`10.10.0.12`) as independent instances. Each instance
 keeps its own SQLite database and is exposed publicly through the HA Ingress
 defined in the cluster repo. Configure the same monitors on both instances
 to keep parity.

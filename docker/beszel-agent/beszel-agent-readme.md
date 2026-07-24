@@ -14,7 +14,7 @@ cp .env.example .env
 # In the Hub UI click "Add System" and copy these three values into .env:
 #   HUB_PUBLIC_KEY   (ssh-ed25519 ... line, quoted)
 #   HUB_TOKEN        (per-agent token shown in the dialog)
-#   HUB_URL          (e.g. http://192.168.100.142:9000)
+#   HUB_URL          (e.g. http://10.10.0.12:9000)
 docker compose up -d
 ```
 

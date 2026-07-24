@@ -5,7 +5,7 @@ This guide explains how to secure and serve the new `brave` container on `brave.
 ## Prerequisites
 
 *   The `brave` container must be running (Port 8005).
-*   The DNS for `brave.bbg.pe` must point to this server's IP (`192.168.100.142` locally, or your public IP if accessing externally).
+*   The DNS for `brave.bbg.pe` must point to this server's IP (`10.10.0.12` locally, or your public IP if accessing externally).
 
 ## Step 1: Create the Setup Configuration
 

@@ -8,8 +8,8 @@ files in `config/` (no code), so the whole dashboard is versioned in git.
 
 | Server     | IP              | Apps shown                                            |
 | ---------- | --------------- | ----------------------------------------------------- |
-| orange-001 | 192.168.100.141 | Portainer, AdGuard, Uptime Kuma, Speedtest, KMS       |
-| orange-002 | 192.168.100.142 | Brave, Uptime Kuma                                    |
+| orange-001 | 10.10.0.11 | Portainer, AdGuard, Uptime Kuma, Speedtest, KMS       |
+| orange-002 | 10.10.0.12 | Brave, Uptime Kuma                                    |
 | dev-001    | 192.168.100.161 | code-server ×2, Nextcloud, OnlyOffice, Trilium, …     |
 | dev-005    | 192.168.100.165 | Code Server, Brave, Registry, pgAdmin                 |
 
@@ -51,10 +51,10 @@ out of git via env vars (`.env` is gitignored):
 
    ```yaml
    - AdGuard Home:
-       href: http://192.168.100.141:3000
+       href: http://10.10.0.11:3000
        widget:
          type: adguard
-         url: http://192.168.100.141:3000
+         url: http://10.10.0.11:3000
          username: "{{HOMEPAGE_VAR_ADGUARD_USER}}"
          password: "{{HOMEPAGE_VAR_ADGUARD_PASS}}"
    ```
