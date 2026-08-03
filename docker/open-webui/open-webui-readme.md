@@ -39,7 +39,7 @@ Pick the one that fits how you want to run it (or mix both — Open WebUI can us
 | Template              | Use when                                                    |
 | --------------------- | ----------------------------------------------------------- |
 | `.env.example`        | External API only (DeepSeek). No local model.               |
-| `.env.local.example`  | Local model via **Ollama on dev-005** (192.168.100.165). Can also keep DeepSeek. |
+| `.env.local.example`  | Local model via **Ollama on dev-005** (10.10.20.5). Can also keep DeepSeek. |
 
 ```bash
 # external API only
@@ -58,7 +58,7 @@ docker compose up -d --force-recreate
 ## Connecting to Ollama on dev-005
 
 Ollama on dev-005 listens on `*:11434` (verified). Setting
-`OLLAMA_BASE_URL=http://192.168.100.165:11434` makes Open WebUI list every model
+`OLLAMA_BASE_URL=http://10.10.20.5:11434` makes Open WebUI list every model
 present there in the model picker (`ollama list` on dev-005).
 
 To add/remove models, run on dev-005:

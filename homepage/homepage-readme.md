@@ -11,7 +11,7 @@ files in `config/` (no code), so the whole dashboard is versioned in git.
 | orange-001 | 10.10.0.11 | Portainer, AdGuard, Uptime Kuma, Speedtest, KMS       |
 | orange-002 | 10.10.0.12 | Brave, Uptime Kuma                                    |
 | dev-001    | 192.168.100.161 | code-server ×2, Nextcloud, OnlyOffice, Trilium, …     |
-| dev-005    | 192.168.100.165 | Code Server, Brave, Registry, pgAdmin                 |
+| dev-005    | 10.10.20.5 | Code Server, Brave, Registry, pgAdmin                 |
 
 ## Run
 

@@ -124,26 +124,26 @@
         icon: mdi-minecraft
         description: "25565 - Game server"
 
-- dev-005 (192.168.100.165):
+- dev-005 (10.10.20.5):
     - Code Server:
         icon: code-server.png
-        href: http://192.168.100.165:2222
+        href: http://10.10.20.5:2222
         description: "2222 - Full VS Code IDE"
     - Brave:
         icon: brave.png
-        href: http://192.168.100.165:8005
+        href: http://10.10.20.5:8005
         description: "8005 - Sandboxed browser"
-        siteMonitor: http://192.168.100.165:8005
+        siteMonitor: http://10.10.20.5:8005
     - Docker Registry:
         icon: docker.png
-        href: http://192.168.100.165:5000
+        href: http://10.10.20.5:5000
         description: "5000 - Private image registry"
-        siteMonitor: http://192.168.100.165:5000/v2/
+        siteMonitor: http://10.10.20.5:5000/v2/
     - pgAdmin:
         icon: pgadmin.png
-        href: http://192.168.100.165:5051
+        href: http://10.10.20.5:5051
         description: "5051 - PostgreSQL admin"
-        siteMonitor: http://192.168.100.165:5051
+        siteMonitor: http://10.10.20.5:5051
 
 - Network Devices:
     - Router:

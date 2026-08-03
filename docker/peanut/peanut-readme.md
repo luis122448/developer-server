@@ -15,7 +15,7 @@ Two NUT servers on this LAN:
 | Server | Host | UPS | Where it is configured |
 |--------|------|-----|------------------------|
 | APC SRV1KRI-E (On-Line) | `192.168.100.111` (raspberry-011) | `apc` | `/srv/kubernetes-server/cluster/power/nut/` |
-| Forza FX1500 (line-interactive) | `192.168.100.162` (dev-002) | `forza` | `/srv/kubernetes-server/cluster/power/dev/` |
+| Forza FX1500 (line-interactive) | `10.10.20.2` (dev-002) | `forza` | `/srv/kubernetes-server/cluster/power/dev/` |
 
 Both servers expose a dedicated read-only user `[peanut]` (never the `upsmon` credentials).
 Passwords MUST be alphanumeric — NUT treats `#` as a comment.

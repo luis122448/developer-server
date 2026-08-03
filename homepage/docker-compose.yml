@@ -15,4 +15,4 @@ services:
     environment:
       - PORT=9002
       # Hosts you reach Homepage from (host:port). Covers the 4 candidate servers.
-      - HOMEPAGE_ALLOWED_HOSTS=10.10.0.11:9002,10.10.0.12:9002,192.168.100.161:9002,192.168.100.165:9002
+      - HOMEPAGE_ALLOWED_HOSTS=10.10.0.11:9002,10.10.0.12:9002,192.168.100.161:9002,10.10.20.5:9002
