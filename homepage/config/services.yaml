@@ -144,6 +144,11 @@
         href: http://10.10.20.5:5051
         description: "5051 - PostgreSQL admin"
         siteMonitor: http://10.10.20.5:5051
+    - ComfyUI:
+        icon: mdi-image-auto-adjust
+        href: http://10.10.20.5:8188
+        description: "8188 - Image generation on the Strix Halo GPU"
+        siteMonitor: http://10.10.20.5:8188
 
 - Network Devices:
     - Router:

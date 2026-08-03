@@ -1,0 +1,52 @@
+services:
+  comfyui:
+    image: kyuz0/amd-strix-halo-comfyui:latest
+    container_name: comfyui
+    restart: unless-stopped
+    ports:
+      - "${COMFYUI_PORT:-8188}:8188"
+    # Strix Halo (gfx1151) needs the KFD compute node, not just the render node.
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    # Names resolve against the CONTAINER /etc/group, so a host GID mismatch is
+    # possible; if the GPU disappears, swap these for the numeric host GIDs.
+    group_add:
+      - video
+      - render
+    security_opt:
+      - seccomp:unconfined
+    cap_add:
+      - SYS_PTRACE
+    ipc: host
+    shm_size: 8gb
+    env_file:
+      - .env
+    volumes:
+      - comfyui-models:/root/comfy-models
+      - comfyui-outputs:/root/comfy-outputs
+      # MIOpen recompiles its kernels on every cold start (minutes). Without this
+      # the cache dies with the container and every restart pays the cost again.
+      - comfyui-miopen:/root/.config/miopen
+    # set_extra_paths.sh writes extra_model_paths.yaml pointing at comfy-models.
+    # --disable-mmap is required: mmap over 64GB is pathologically slow on gfx1151.
+    command: >
+      bash -lc "/opt/set_extra_paths.sh &&
+      cd /opt/ComfyUI &&
+      exec python main.py
+      --listen 0.0.0.0
+      --port 8188
+      --output-directory /root/comfy-outputs
+      --disable-mmap
+      --gpu-only
+      --disable-smart-memory
+      --cache-none
+      --bf16-vae"
+
+volumes:
+  comfyui-models:
+    name: comfyui-models
+  comfyui-outputs:
+    name: comfyui-outputs
+  comfyui-miopen:
+    name: comfyui-miopen
