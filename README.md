@@ -73,7 +73,7 @@ Access is via `http://<server-IP>:<port>` unless stated otherwise.
 | `arr`         | 9696/8989/7878/6767 | *arr stack (prowlarr/sonarr/radarr/bazarr) |
 | `qbittorrent` | host net            | Torrent client                       |
 | `webtop`      | 4500                | Linux desktop in the browser         |
-| `brave`       | 8005                | Brave browser in the browser         |
+| ~~`brave`~~   | ~~8005~~            | Deprecated 2026-08-17, see `docker/deprecated/brave/` |
 
 > Start a service: `cd docker/<service> && docker compose up -d`
 

@@ -1,3 +1,7 @@
+> **Deprecated.** Stopped on 2026-08-17 and no longer served at
+> `brave.local.bbg.pe`. The container and its 2.2 GB `brave_brave_config`
+> volume are kept on `10.10.20.5`; nothing is running.
+
 # Brave Browser in Docker (Kasm)
 
 This configuration deploys a standalone instance of the Brave browser using a Kasm image, making it accessible via a web browser. It's a lightweight alternative to a full remote desktop like Webtop.

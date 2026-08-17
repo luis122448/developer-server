@@ -18,7 +18,7 @@ services:
     ports:
       - 8005:3001
     shm_size: "2gb"
-    restart: always
+    restart: "no"
 
 volumes:
   brave_config:
