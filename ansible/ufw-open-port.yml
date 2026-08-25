@@ -8,6 +8,7 @@
     - name: Update apt cache
       apt:
         update_cache: yes
+      ignore_errors: true
 
     - name: Install UFW if not present
       apt:
