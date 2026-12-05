@@ -176,6 +176,11 @@
         href: http://192.168.100.14
         description: "192.168.100.14 - Floor 1 distribution"
         siteMonitor: http://192.168.100.14
+    - HP Smart Tank 580:
+        icon: mdi-printer
+        href: https://10.10.30.10
+        description: "10.10.30.10 - Wi-Fi printer (IPP: ipp://10.10.30.10/ipp/print)"
+        siteMonitor: https://10.10.30.10
     - Dreame Robot Vacuum:
         icon: mdi-robot-vacuum
         description: "192.168.100.26 - Smart vacuum (app-managed)"
